@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant - Lorem Ipsum</title>
+    <link rel="stylesheet" href="restaurant.css">
+    <meta name="description" content="Restaurant page featuring gourmet food and elegant dining experience">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="#" class="nav-item">Order</a>
+            <a href="#" class="nav-item">Food</a>
+            <a href="#" class="nav-item">Restaurant</a>
+            <a href="#" class="nav-item">Testimonials</a>
+            <a href="#" class="nav-item">Contact Us</a>
+        </div>
+
+        <div class="hamburger-menu" onclick="toggleMenu()">
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+            <div class="hamburger-line"></div>
+        </div>
+
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Left Content -->
+        <div class="content-section">
+            <h1 class="content-title">LOREM IPSUM</h1>
+            <p class="content-text">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique.
+                Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam ut
+                tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, in tincidunt erat pretium.
+                Sed pulvinar, massa ac porta viverra.
+            </p>
+            <button class="content-button" onclick="handleClick()">
+                Click Me
+            </button>
+        </div>
+
+        <!-- Right Image -->
+        <div class="image-section">
+            <img src="./images/pexels-robin-stickel-70497.jpg" alt="Gourmet burger with fries and dipping sauce"
+                class="hero-image" loading="lazy">
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        function handleClick() {
+            console.log('Click Me button clicked!');
+            // Add your click handler logic here
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function (event) {
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.querySelector('.hamburger-menu');
+
+            if (!hamburger.contains(event.target) && !navMenu.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
